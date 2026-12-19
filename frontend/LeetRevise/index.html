@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./final_48.png" />
+    <title>LeetRevise</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-header">
+        <div class="header-bar">
+          <div class="brand">
+            <img class="brand-icon" src="./final_48.png" alt="LeetRevise" />
+            <span class="brand-name">LeetRevise</span>
+            <span class="env-tag hidden" id="env-badge">dev</span>
+          </div>
+
+          <button id="sign-out-btn" class="btn-ghost hidden" type="button" title="Sign out">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Sign out</span>
+          </button>
+        </div>
+
+        <nav id="dashboard-tabs" class="tab-bar hidden" role="tablist" aria-label="Dashboard sections">
+          <button
+            id="tab-btn-overview"
+            class="tab-item is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="tab-overview"
+          >
+            Overview
+          </button>
+          <button
+            id="tab-btn-submissions"
+            class="tab-item"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-submissions"
+          >
+            Submissions
+            <span id="submissions-tab-count" class="tab-count hidden">0</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Signed Out Starting Screen: Exact Cat character directly on open canvas -->
+      <main id="view-auth" class="view hidden">
+        <div class="auth-stage">
+          <div id="cat-lottie" class="lottie-cat" aria-label="LeetRevise Octocat mascot"></div>
+          <div class="auth-copy">
+            <h1 class="auth-title">Connect GitHub</h1>
+            <p class="auth-desc">Push accepted LeetCode solutions to a repository.</p>
+          </div>
+          <button id="sign-in-btn" class="btn-github" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.27a11 11 0 00-3.48 21.46c.55.09.73-.28.73-.55v-1.84c-3.03.64-3.67-1.46-3.67-1.46-.55-1.29-1.28-1.65-1.28-1.65-.92-.65.1-.65.1-.65 1.1 0 1.73 1.1 1.73 1.1.92 1.65 2.57 1.2 3.21.92a2 2 0 01.64-1.47c-2.47-.27-5.04-1.19-5.04-5.5 0-1.1.46-2.1 1.2-2.84a3.76 3.76 0 010-2.93s.91-.28 3.11 1.1c1.8-.49 3.7-.49 5.5 0 2.1-1.38 3.02-1.1 3.02-1.1a3.76 3.76 0 010 2.93c.83.74 1.2 1.74 1.2 2.94 0 4.21-2.57 5.13-5.04 5.4.45.37.82.92.82 2.02v3.03c0 .27.1.64.73.55A11 11 0 0012 1.27z" />
+            </svg>
+            <span id="sign-in-label">Sign in with GitHub</span>
+          </button>
+          <p id="auth-error" class="inline-error hidden"></p>
+        </div>
+      </main>
+
+      <!-- Authenticated Dashboard -->
+      <main id="view-dashboard" class="view hidden">
+        <!-- Tab 1: Overview -->
+        <div id="tab-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-overview">
+          <section class="band band-divider">
+            <div id="profile-loading" class="profile-loading">
+              <div id="plane-lottie" class="plane-box" aria-hidden="true"></div>
+              <span class="muted">Loading LeetCode stats...</span>
+            </div>
+
+            <div id="profile-error" class="profile-empty hidden">
+              <div class="profile-empty-copy">
+                <strong class="text-strong">LeetCode session unavailable</strong>
+                <span id="profile-error-text" class="muted">Sign in on leetcode.com to view stats.</span>
+              </div>
+              <button id="retry-profile-btn" class="btn-subtle" type="button">Retry</button>
+            </div>
+
+            <div id="profile-content" class="hidden">
+              <div class="profile-row">
+                <img id="profile-avatar" class="avatar-img" alt="LeetCode avatar" />
+                <div class="profile-identity">
+                  <span id="profile-username" class="profile-name"></span>
+                  <span id="profile-meta" class="muted mono-meta"></span>
+                </div>
+                <div class="solved-total">
+                  <span id="stat-total" class="solved-total-num">0</span>
+                  <span class="solved-total-label">solved</span>
+                </div>
+              </div>
+
+              <div class="progress-track" aria-hidden="true">
+                <span id="seg-easy" class="progress-seg seg-easy"></span>
+                <span id="seg-medium" class="progress-seg seg-medium"></span>
+                <span id="seg-hard" class="progress-seg seg-hard"></span>
+              </div>
+
+              <div class="diff-legend">
+                <div class="diff-item">
+                  <span class="dot dot-easy"></span>
+                  <span class="diff-label">Easy</span>
+                  <strong id="stat-easy" class="diff-count">0</strong>
+                </div>
+                <div class="diff-item">
+                  <span class="dot dot-medium"></span>
+                  <span class="diff-label">Medium</span>
+                  <strong id="stat-medium" class="diff-count">0</strong>
+                </div>
+                <div class="diff-item">
+                  <span class="dot dot-hard"></span>
+                  <span class="diff-label">Hard</span>
+                  <strong id="stat-hard" class="diff-count">0</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="band">
+            <div class="band-head">
+              <label for="repo-select" class="band-label">Target repository</label>
+              <span id="repo-status-pill" class="status-text status-muted">Loading</span>
+            </div>
+            <div class="repo-row">
+              <div class="select-wrap">
+                <select id="repo-select" aria-label="Select GitHub repository" disabled>
+                  <option value="">Loading repositories...</option>
+                </select>
+              </div>
+              <a
+                id="open-repo-link"
+                class="icon-link disabled"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open repository on GitHub"
+                aria-label="Open repository on GitHub"
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            </div>
+            <p id="repo-hint" class="repo-hint"></p>
+          </section>
+        </div>
+
+        <!-- Tab 2: Submissions -->
+        <div
+          id="tab-submissions"
+          class="tab-panel hidden"
+          role="tabpanel"
+          aria-labelledby="tab-btn-submissions"
+        >
+          <section class="band band-divider">
+            <div class="band-head">
+              <span class="band-label">Latest</span>
+              <span id="latest-status-pill" class="status-text status-muted">Waiting</span>
+            </div>
+
+            <p id="latest-empty" class="empty-copy hidden">
+              No submissions synced yet. Submit an accepted solution on leetcode.com.
+            </p>
+
+            <div id="latest-content" class="hidden">
+              <div class="latest-head">
+                <a
+                  id="latest-title-link"
+                  class="latest-title"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                ></a>
+                <span id="latest-time" class="time-text"></span>
+              </div>
+              <p id="latest-metrics" class="telemetry-line"></p>
+              <div class="latest-foot">
+                <span id="latest-repo" class="repo-text"></span>
+                <a
+                  id="latest-code-link"
+                  class="action-link"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on LeetCode
+                </a>
+              </div>
+              <p id="latest-error-msg" class="inline-error hidden"></p>
+            </div>
+          </section>
+
+          <section class="band band-history">
+            <div class="band-head">
+              <span class="band-label">Recent</span>
+              <span id="history-count-pill" class="count-text">0</span>
+            </div>
+            <p id="history-empty" class="empty-copy hidden">Synced runs appear here.</p>
+            <ul id="history-list" class="history-list"></ul>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span id="version-badge" class="footer-version">v1.2.0</span>
+        <a
+          id="privacy-policy-link"
+          class="footer-link"
+          href="https://mohamedasifs.github.io/LeetRevise_Privacy_Policy/PrivacyPolicy.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </footer>
+    </div>
+
+    <script src="./vendor/lottie.min.js"></script>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

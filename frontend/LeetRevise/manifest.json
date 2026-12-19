@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "LeetRevise",
+  "version": "1.2.0",
+  "icons": {
+    "16": "final_16.png",
+    "48": "final_48.png",
+    "128": "final_128.png",
+    "256": "final_256.png"
+  },
+  "description": "LeetRevise automatically syncs your Accepted LeetCode solutions and problem notes to GitHub.",
+  "permissions": [
+    "identity",
+    "storage",
+    "cookies",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["relay.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "host_permissions": [
+    "https://leetcode.com/*"
+  ]
+}

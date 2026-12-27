@@ -1,5 +1,7 @@
 # LeetRevise — Chrome Extension & FastAPI Backend
 
+[Read the engineering case study](https://mohamedasifs.tech/work/leetrevise/)
+
 > **Public Code Showcase**
 >
 > This repository is a public engineering showcase intended for technical evaluation, portfolio review, and interview discussions.
